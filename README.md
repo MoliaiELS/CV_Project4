@@ -142,7 +142,7 @@ python -m p4.train train --dataset data/prepared/Re10k-1 --scene runs/part1_repr
 
 已发布的 [9 项指标与 45 个评价点](results/part1-final/)来自 IADC 完成的正式运行。生成命令分别保存覆盖表、各场景测试曲线与同视角的参考图和各方法渲染。
 
-- [资源预估](docs/resources.md)、[验证记录](docs/validation.md)、[来源与 AI 使用记录](docs/sources_and_prompts.md)。
+- [资源预估](docs/resources.md)、[验证记录](docs/validation.md)。
 
 ```bash
 python -m pytest -q
