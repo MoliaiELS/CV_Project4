@@ -160,7 +160,7 @@ python -m scripts.compare_sparse_quality --dataset "$dataset" \
   --output "$case_root/improvement.json"
 ```
 
-[两场景优化结果](../results/part3_mse30/README.md) · [累计 40k 的配对闭环](postpre_optimization.md#part-3-同伪图的融合对照)
+[两场景优化结果](../results/part3_mse30/README.md) · [Re10k 纯投影两轮补测与复现](../results/part3_mse30/re10k_warp_only/) · [累计 40k 的配对闭环](postpre_optimization.md#part-3-同伪图的融合对照)
 
 ## 评价协议
 

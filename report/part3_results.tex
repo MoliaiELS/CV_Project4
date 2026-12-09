@@ -1,6 +1,6 @@
 \newcommand{\partthreeabstract}{Revised initialization and texture-guided feedback reduce pooled test pixel MSE by 35.4\% on DL3DV and 65.4\% on Re10k relative to earlier progressive runs. From the revised starts, two feedback rounds add 0.163 and 0.096~dB over matched real-only continuation.}
 
-\newcommand{\partthreeconclusion}{The revised initialization accounts for most of the end-to-end gains. The matched controls show a smaller benefit from feedback, with the effect of confidence weighting depending on the metric and training schedule.}
+\newcommand{\partthreeconclusion}{Revised initialization drives most end-to-end gains. Projection accounts for most of Re10k's feedback gain. Confidence weighting has metric- and schedule-dependent effects.}
 
 \newcommand{\partthreeassets}{%
 \begin{table*}[!t]
@@ -40,7 +40,7 @@ The original comparison uses 3,000 updates and four pseudo-views per round with 
 Final active gating gains 0.041, 0.029, and 0.007~dB over real-only on Waymo, DL3DV, and Re10k, with lower LPIPS on all three (Table~\ref{tab:part3_main}, Fig.~\ref{fig:closed_loop}). Final SSIM stays below $M_0$. Gating gains 0.0012--0.0054~dB over ungated diffusion and slightly worsens LPIPS. On Re10k, active planning gains 0.0047~dB over fixed planning at round two.
 
 \paragraph{Improved geometry and reprojection.}
-On DL3DV, we replace the seed points using cross-view depth and color checks while keeping the original sparse VGGT cameras. On Re10k, DA3-Large~\cite{lin2025da3} estimates cameras and depth from the original ten views. Starting from these revised models, we forward-splat training RGB~\cite{cao2022fwd} at eight targets per round and fill gaps where two Difix restorations agree. The matched gains over real-only are 0.163 and 0.096~dB (Table~\ref{tab:texture_controls}). On DL3DV, adding diffusion to projection alone gains 0.009~dB and lowers LPIPS by 0.0025. Relative to the earlier feedback runs, the combined updates lower pooled test RGB MSE by 35.4\% and 65.4\%. Pooled MSE averages squared RGB errors across all held-out pixels. \href{https://github.com/MoliaiELS/CV_Project4/tree/main/results/part3_mse30}{Extended controls and results}.
+We replace DL3DV seed points using cross-view depth and color checks and keep the sparse VGGT cameras. On Re10k, DA3-Large~\cite{lin2025da3} estimates cameras and depth from ten views. We forward-splat training RGB~\cite{cao2022fwd} at eight targets per round and fill gaps with Difix. PSNR gains over matched real-only are 0.163 and 0.096~dB (Table~\ref{tab:texture_controls}). On DL3DV, Difix adds 0.009~dB over projection and lowers LPIPS by 0.0025. Relative to earlier feedback runs, test RGB MSE pooled over held-out pixels drops by 35.4\% and 65.4\%. \href{https://github.com/MoliaiELS/CV_Project4/tree/main/results/part3_mse30}{Extended results}.
 
 \begin{table}[!t]
   \centering\footnotesize
@@ -52,12 +52,31 @@ On DL3DV, we replace the seed points using cross-view depth and color checks whi
     Earlier feedback R2 & 15.606 / .465 / .251 & 11.264 / .275 / .403 \\
     Revised $M_0$ & 17.100 / .475 / .215 & 15.852 / .509 / .113 \\
     Real-only R2 & 17.207 / .472 / .215 & 15.823 / .507 / .114 \\
-    Projection-only R2 & 17.361 / .483 / .209 & -- \\
+    Projection-only R2 & 17.361 / .483 / .209 & 15.917 / .513 / .110 \\
     Projection + Difix R2 & 17.370 / .484 / .206 & 15.919 / .513 / .110 \\
     \bottomrule
   \end{tabular}
-  \caption{Revised initialization and matched round-two controls. Cells give PSNR (dB) / SSIM / LPIPS. A dash indicates an unevaluated control.}
+  \caption{Revised initialization and matched round-two controls. Cells give PSNR (dB) / SSIM / LPIPS.}
   \label{tab:texture_controls}
+\end{table}
+
+\paragraph{Re10k projection ablation.}
+All arms share the 7,000-step DA3-Large $M_0$, 3,000 updates per round, and 35 held-out images. The projection arms use $\lambda=0.4$ and the eight cameras selected by the original Difix arm each round, with supervision from their own parent scenes. Projection transfers observed RGB to geometrically supported pixels and accounts for most of the PSNR gain, adding 0.0526 and 0.0939~dB over real-only. Difix fills nearby gaps where two restorations agree, adding 0.0053 and 0.0019~dB in the two rounds (Table~\ref{tab:re10k_projection}). At round two, projection raises SSIM by 0.00591 and lowers LPIPS by 0.00392. Difix adds 0.00019 SSIM and reduces LPIPS by 0.00032.
+
+\begin{table}[!t]
+  \centering\footnotesize
+  \setlength{\tabcolsep}{2pt}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    Condition & Round 1 & Round 2 \\
+    \midrule
+    Real only & 15.8387 / .5078 / .1134 & 15.8232 / .5071 / .1139 \\
+    Projection only & 15.8913 / .5120 / .1106 & 15.9171 / .5130 / .1100 \\
+    Projection + Difix & \textbf{15.8966 / .5124 / .1104} & \textbf{15.9190 / .5132 / .1097} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Re10k-1 ablation as PSNR (dB) / SSIM / LPIPS. RTX 4090 replay matches the archived $M_0$ at this precision. Real-only and Difix metrics are from the original runs.}
+  \label{tab:re10k_projection}
 \end{table}
 
 \paragraph{Matched 40k feedback.}
@@ -70,7 +89,7 @@ The Re10k targets in Fig.~\ref{fig:pseudo_views} have lower confidence at chair 
 On RTX A6000, planning takes 0.15--5.39~s per round and preparing four targets takes 1.73--18.13~s after restorer loading. Gated optimization takes 115--213~s versus 76--153~s for real-only.
 
 \paragraph{Supplemental Bonsai scene.}
-Mip-NeRF 360 Bonsai~\cite{barron2022mipnerf360} uses 12 training and 37 held-out images. We fit a VGGT-initialized, 7,000-step $M_0$ at $512\times341$ and evaluate with released COLMAP cameras. Gated feedback improves all three metrics in the first round. Round-two gated PSNR gains 0.004~dB over $M_0$ and 0.035~dB over real-only, with lower SSIM and higher LPIPS than $M_0$ (Table~\ref{tab:bonsai}).
+On Bonsai~\cite{barron2022mipnerf360}, we fit a 7,000-step VGGT model at $512\times341$ using 12 training images and evaluate on 37 released COLMAP views. Gating improves all metrics in round one. Round-two PSNR gains 0.004~dB over $M_0$ and 0.035~dB over real-only, while SSIM and LPIPS worsen relative to $M_0$ (Table~\ref{tab:bonsai}).
 
 \noindent\begin{minipage}{\columnwidth}
   \centering\footnotesize

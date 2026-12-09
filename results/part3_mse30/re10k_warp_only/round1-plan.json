@@ -1,0 +1,216 @@
+{
+  "policy": "progressive",
+  "round": 1,
+  "parent_checkpoint_sha256": "ea66b934c536937d8f7cfed860eb1110a4c36d51b586347f23b7392d5aa8635a",
+  "chosen": [
+    "interval_000_80",
+    "interval_001_80",
+    "interval_002_80",
+    "interval_003_80",
+    "interval_004_80",
+    "interval_005_80",
+    "interval_006_80",
+    "interval_007_80"
+  ],
+  "candidates": [
+    {
+      "target": "interval_000_20",
+      "interval": 0,
+      "fraction": 0.2,
+      "hole_fraction": 0.0041656494140625,
+      "mean_transmittance": 0.016104498878121376,
+      "supported_fraction": 0.989959716796875,
+      "bilateral_fraction": 0.63214111328125,
+      "supported_deficit": 0.01458037830889225,
+      "score": 0.03324899895545741
+    },
+    {
+      "target": "interval_000_80",
+      "interval": 0,
+      "fraction": 0.8,
+      "hole_fraction": 0.001617431640625,
+      "mean_transmittance": 0.02080966904759407,
+      "supported_fraction": 0.9791259765625,
+      "bilateral_fraction": 0.817901611328125,
+      "supported_deficit": 0.02029942162334919,
+      "score": 0.045016524698803545
+    },
+    {
+      "target": "interval_001_20",
+      "interval": 1,
+      "fraction": 0.2,
+      "hole_fraction": 0.0030670166015625,
+      "mean_transmittance": 0.0269809328019619,
+      "supported_fraction": 0.9735260009765625,
+      "bilateral_fraction": 0.5659637451171875,
+      "supported_deficit": 0.026462655514478683,
+      "score": 0.03813468312212649
+    },
+    {
+      "target": "interval_001_80",
+      "interval": 1,
+      "fraction": 0.8,
+      "hole_fraction": 0.0029296875,
+      "mean_transmittance": 0.03448965772986412,
+      "supported_fraction": 0.95697021484375,
+      "bilateral_fraction": 0.7531280517578125,
+      "supported_deficit": 0.032577093690633774,
+      "score": 0.05181716319362408
+    },
+    {
+      "target": "interval_002_20",
+      "interval": 2,
+      "fraction": 0.2,
+      "hole_fraction": 0.0042724609375,
+      "mean_transmittance": 0.038344744592905045,
+      "supported_fraction": 0.959381103515625,
+      "bilateral_fraction": 0.62176513671875,
+      "supported_deficit": 0.03516373038291931,
+      "score": 0.043931561875734805
+    },
+    {
+      "target": "interval_002_80",
+      "interval": 2,
+      "fraction": 0.8,
+      "hole_fraction": 0.0048675537109375,
+      "mean_transmittance": 0.03526994213461876,
+      "supported_fraction": 0.9699859619140625,
+      "bilateral_fraction": 0.81060791015625,
+      "supported_deficit": 0.03244125843048096,
+      "score": 0.05167820087013411
+    },
+    {
+      "target": "interval_003_20",
+      "interval": 3,
+      "fraction": 0.2,
+      "hole_fraction": 0.0050048828125,
+      "mean_transmittance": 0.028784235939383507,
+      "supported_fraction": 0.9963836669921875,
+      "bilateral_fraction": 0.6942138671875,
+      "supported_deficit": 0.027846910059452057,
+      "score": 0.04382181293300391
+    },
+    {
+      "target": "interval_003_80",
+      "interval": 3,
+      "fraction": 0.8,
+      "hole_fraction": 0.0066070556640625,
+      "mean_transmittance": 0.02927865833044052,
+      "supported_fraction": 0.991851806640625,
+      "bilateral_fraction": 0.8906402587890625,
+      "supported_deficit": 0.027550291270017624,
+      "score": 0.052170027872875835
+    },
+    {
+      "target": "interval_004_20",
+      "interval": 4,
+      "fraction": 0.2,
+      "hole_fraction": 0.0082244873046875,
+      "mean_transmittance": 0.03180047869682312,
+      "supported_fraction": 0.9940185546875,
+      "bilateral_fraction": 0.713653564453125,
+      "supported_deficit": 0.029283657670021057,
+      "score": 0.04882625538570551
+    },
+    {
+      "target": "interval_004_80",
+      "interval": 4,
+      "fraction": 0.8,
+      "hole_fraction": 0.0123138427734375,
+      "mean_transmittance": 0.03941350430250168,
+      "supported_fraction": 0.9934539794921875,
+      "bilateral_fraction": 0.8952178955078125,
+      "supported_deficit": 0.03629644215106964,
+      "score": 0.06184276384990425
+    },
+    {
+      "target": "interval_005_20",
+      "interval": 5,
+      "fraction": 0.2,
+      "hole_fraction": 0.0165252685546875,
+      "mean_transmittance": 0.04948696494102478,
+      "supported_fraction": 0.9881134033203125,
+      "bilateral_fraction": 0.688201904296875,
+      "supported_deficit": 0.043682850897312164,
+      "score": 0.057123614359210255
+    },
+    {
+      "target": "interval_005_80",
+      "interval": 5,
+      "fraction": 0.8,
+      "hole_fraction": 0.0242919921875,
+      "mean_transmittance": 0.06283572316169739,
+      "supported_fraction": 0.98394775390625,
+      "bilateral_fraction": 0.8740386962890625,
+      "supported_deficit": 0.05542141944169998,
+      "score": 0.0765375529046935
+    },
+    {
+      "target": "interval_006_20",
+      "interval": 6,
+      "fraction": 0.2,
+      "hole_fraction": 0.030487060546875,
+      "mean_transmittance": 0.07061751931905746,
+      "supported_fraction": 0.9775848388671875,
+      "bilateral_fraction": 0.6702117919921875,
+      "supported_deficit": 0.05863141268491745,
+      "score": 0.06438799196816375
+    },
+    {
+      "target": "interval_006_80",
+      "interval": 6,
+      "fraction": 0.8,
+      "hole_fraction": 0.0336456298828125,
+      "mean_transmittance": 0.0701373964548111,
+      "supported_fraction": 0.9756011962890625,
+      "bilateral_fraction": 0.8335418701171875,
+      "supported_deficit": 0.058645330369472504,
+      "score": 0.07525879881259812
+    },
+    {
+      "target": "interval_007_20",
+      "interval": 7,
+      "fraction": 0.2,
+      "hole_fraction": 0.031829833984375,
+      "mean_transmittance": 0.0677308440208435,
+      "supported_fraction": 0.9539642333984375,
+      "bilateral_fraction": 0.50335693359375,
+      "supported_deficit": 0.05304960906505585,
+      "score": 0.052851069754098035
+    },
+    {
+      "target": "interval_007_80",
+      "interval": 7,
+      "fraction": 0.8,
+      "hole_fraction": 0.0264434814453125,
+      "mean_transmittance": 0.056770335882902145,
+      "supported_fraction": 0.9332275390625,
+      "bilateral_fraction": 0.63671875,
+      "supported_deficit": 0.04400986433029175,
+      "score": 0.05592912507770506
+    },
+    {
+      "target": "interval_008_20",
+      "interval": 8,
+      "fraction": 0.2,
+      "hole_fraction": 0.0145263671875,
+      "mean_transmittance": 0.04396859556436539,
+      "supported_fraction": 0.912994384765625,
+      "bilateral_fraction": 0.356201171875,
+      "supported_deficit": 0.03480442985892296,
+      "score": 0.03831995203609608
+    },
+    {
+      "target": "interval_008_80",
+      "interval": 8,
+      "fraction": 0.8,
+      "hole_fraction": 0.0086517333984375,
+      "mean_transmittance": 0.03784474730491638,
+      "supported_fraction": 0.90753173828125,
+      "bilateral_fraction": 0.56182861328125,
+      "supported_deficit": 0.028434008359909058,
+      "score": 0.042224916547689874
+    }
+  ],
+  "planning_seconds": 0.677648336160928
+}

@@ -1,0 +1,22 @@
+{
+  "steps": 3000,
+  "seed": 42,
+  "synthetic_weight": 0.4,
+  "lr_scale": 1.0,
+  "log_every": 100,
+  "checkpoint_every": 500,
+  "views": 8,
+  "precision": "float16",
+  "max_edge": 768,
+  "policy": "progressive",
+  "implementation_sha256": "6f59aa18cfd9fb55cf5a1292278104e4d0981b3cc0f4680274e1665e5d3f65ac",
+  "difix_model": "nvidia/difix_ref",
+  "difix_revision": "f88399d769a3648f04c5b74f41661bfa25361607",
+  "source": {
+    "git_commit": "bda7638661ac2af3f36f760e2c3846ce193cd62f",
+    "git_dirty": false,
+    "package_source_sha256": "0e2a75ba924cc167b47f4c89fbec95550b6b8a7250d0edfa91fc66b3358b8140",
+    "python": "3.10.12",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35"
+  }
+}
