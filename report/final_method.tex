@@ -1,6 +1,6 @@
 \section{Method}
 \label{sec:method}
-Each reconstruction takes training images $I_i$ and produces a scene $M$ and estimated cameras $(K_i,T_i)$ in a common coordinate frame, with $T_i$ denoting camera-to-world. The first two stages vary how cameras and geometry are initialized and how many real images enter training. The last stage preserves the sparse camera frame and appends extra supervision at virtual poses.
+Each reconstruction estimates a scene $M$ and cameras $(K_i,T_i)$ from training images $I_i$. Here $T_i$ maps camera coordinates into the scene frame. We vary the initializer and the number of real views, then use virtual views to supervise updates to the sparse scene in its existing coordinate frame.
 
 \subsection{Dense initialization and Gaussian training}
 \label{sec:dense_method}
@@ -59,7 +59,7 @@ We back-project supported target pixels at their expected Gaussian camera-$z$ de
   \end{cases}
   \label{eq:confidence}
 \end{equation}
-This provides strong weights for consistent projections and weak weights for unsupported edits. It can also suppress legitimate changes if the sparse geometry or estimated cameras produce inaccurate projections.
+Consistent projections receive higher weights. Errors in the sparse geometry or camera estimates can also reduce the weight of a valid edit.
 
 \paragraph{Matched scene updates.}
 Each branch begins with the same Gaussian tensors, Adam moments, and real-camera sampler state. We keep the terminal Part 2 learning rates and harmonic degree fixed and disable further densification. Every branch sees the same sequence of real images. Each pseudo-supervised update adds one independently sampled pseudo-view loss to Eq.~\eqref{eq:real}:

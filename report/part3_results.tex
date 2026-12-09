@@ -1,6 +1,6 @@
-\newcommand{\partthreeabstract}{Revised initialization and texture-guided feedback reduce pooled test pixel MSE by 35.4\% on DL3DV and 65.4\% on Re10k relative to earlier progressive runs. From the revised starts, two feedback rounds add 0.163 and 0.096~dB over matched real-only continuation.}
+\newcommand{\partthreeabstract}{With revised initialization and texture-guided feedback, pooled test pixel MSE falls by 35.4\% on DL3DV and 65.4\% on Re10k relative to earlier progressive runs. Starting from the revised models, two feedback rounds improve PSNR by 0.163 and 0.096~dB over matched real-only training, respectively.}
 
-\newcommand{\partthreeconclusion}{Revised initialization drives most end-to-end gains. Projection accounts for most of Re10k's feedback gain. Confidence weighting has metric- and schedule-dependent effects.}
+\newcommand{\partthreeconclusion}{Most of the end-to-end gain comes from revised initialization. In the Re10k ablation, texture projection supplies most of the feedback gain, with a smaller increment from Difix. The effect of confidence weighting varies by metric and training schedule.}
 
 \newcommand{\partthreeassets}{%
 \begin{table*}[!t]
@@ -61,7 +61,7 @@ We replace DL3DV seed points using cross-view depth and color checks and keep th
 \end{table}
 
 \paragraph{Re10k projection ablation.}
-All arms share the 7,000-step DA3-Large $M_0$, 3,000 updates per round, and 35 held-out images. The projection arms use $\lambda=0.4$ and the eight cameras selected by the original Difix arm each round, with supervision from their own parent scenes. Projection transfers observed RGB to geometrically supported pixels and accounts for most of the PSNR gain, adding 0.0526 and 0.0939~dB over real-only. Difix fills nearby gaps where two restorations agree, adding 0.0053 and 0.0019~dB in the two rounds (Table~\ref{tab:re10k_projection}). At round two, projection raises SSIM by 0.00591 and lowers LPIPS by 0.00392. Difix adds 0.00019 SSIM and reduces LPIPS by 0.00032.
+All arms start from the same 7,000-step DA3-Large $M_0$, train for 3,000 updates per round, and use 35 held-out images for evaluation. Both projection arms use $\lambda=0.4$ and share the eight target cameras chosen by the original projection-plus-Difix run in each round. Each projection arm generates observations from its own parent scene. Projection transfers training RGB where the geometry supports it. It improves PSNR over real-only training by 0.0526 and 0.0939~dB in rounds one and two. Difix fills nearby gaps where two restorations agree, adding 0.0053 and 0.0019~dB, respectively (Table~\ref{tab:re10k_projection}). In round two, projection increases SSIM by 0.00591 and lowers LPIPS by 0.00392. Difix adds 0.00019 SSIM and reduces LPIPS by a further 0.00032.
 
 \begin{table}[!t]
   \centering\footnotesize
