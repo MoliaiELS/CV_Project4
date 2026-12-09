@@ -1,167 +1,151 @@
 # Part 3 闭环生成重建
 
-以 Part 2 的稀疏 VGGT + 3DGS 为初始模型。每轮从当前模型渲染训练相机之间的新视角，以一个真实稀疏训练图像为参考调用 Difix-ref，再用生成图像和真实图像更新同一个 3DGS。第二轮从各分支自己的第一轮 checkpoint 重新选视角、渲染和生成。
+从 Part 2 的稀疏 3DGS 起点开始，每轮在训练相机之间选择目标视角，用 Difix-ref 修复原始渲染，再将伪观测加入 3DGS 训练。第二轮根据各分支第一轮的 3DGS 重新生成。原闭环的三场景和 Bonsai 结果，以及两组改进起点的结果，分别保存在[原闭环](../results/part3/README.md)和[稀疏重建改进](../results/part3_mse30/README.md)。
 
-## 环境和权重
+## 环境和输入
 
-Linux 课程环境的 CUDA/PyTorch/gsplat 与 Part 2 相同。先按 [服务器说明](part2_handoff.md)准备 Part 2 资产和 AlexNet LPIPS 缓存。在自己的目录安装扩散依赖叠加层并下载权重。
-
-```bash
-python -m pip install --no-deps --target "$HOME/.cache/cvproject4-difix-deps" -r requirements-part3.txt
-export PYTHONPATH="$HOME/.cache/cvproject4-difix-deps${PYTHONPATH:+:$PYTHONPATH}"
-python -m scripts.part3_restore --prepare-assets --model-dir "$HOME/weights/difix_ref"
-python -m scripts.part3_restore --verify-assets --model-dir "$HOME/weights/difix_ref"
-```
-
-权重、定制流水线和组件由入口逐文件核验 SHA-256，约需 5.2 GB 可用存储。课程服务器使用可访问的 HTTPS 镜像时，可为 `--prepare-assets` 增加 `--endpoint https://hf-mirror.com`。镜像文件使用同一组官方哈希校验。[Difix3D+ 论文](https://openaccess.thecvf.com/content/CVPR2025/html/Wu_Difix3D_Improving_3D_Reconstructions_with_Single-Step_Diffusion_Models_CVPR_2025_paper.html) · [固定源码](https://github.com/nv-tlabs/Difix3D/tree/c76edc595586e16732c91ddee82f3a6d83a8a9cc) · [固定权重和许可](https://huggingface.co/nvidia/difix_ref/tree/f88399d769a3648f04c5b74f41661bfa25361607)
-
-## 运行
-
-在仓库根目录，用课程 RTX A6000 环境的 Python 执行。写入自己有权限和存储空间的运行目录。先跑一项小规模验收，再用新的输出目录执行正式矩阵。
+在仓库根目录运行。按[项目 README](../README.md)准备 Linux CUDA 环境、课程数据和 VGGT。完整评分使用 LPIPS AlexNet，离线机器需要在 `TORCH_HOME` 下准备 AlexNet 缓存。
 
 ```bash
-assets=/data/disk2/home/zguo400/CV_Project4
-model="$HOME/weights/difix_ref"
-python -m scripts.part3_closed_loop --assets-root "$assets" --model-dir "$model" \
-  --scene Re10k-1 --steps 60 --views 2 --output runs/part3_pilot --keep-checkpoints none
-python -m scripts.part3_closed_loop --assets-root "$assets" --model-dir "$model" \
-  --output runs/part3_formal --keep-checkpoints gated
-python -m scripts.summarize_part3 --run-root runs/part3_formal --assets-root "$assets" \
-  --output output/part3_summary
+assets=${PART2_ASSETS:-$PWD}
+runs=${PART3_RUNS:-$PWD/runs}
+model=${P4_DIFIX_MODEL_DIR:-$HOME/weights/difix_ref}
+difix_deps=${P4_DIFIX_DEPS:-$HOME/.cache/cvproject4-difix-deps}
+vggt_repo=${VGGT_REPO:-$assets/third_party/vggt}
+vggt_weights=${VGGT_WEIGHTS:-$assets/weights/vggt/model.pt}
+
+python -m pip install --no-deps --target "$difix_deps" -r requirements-part3.txt
+export PYTHONPATH="$difix_deps${PYTHONPATH:+:$PYTHONPATH}"
+python -m scripts.part3_restore --prepare-assets --model-dir "$model"
+python -m scripts.part3_restore --verify-assets --model-dir "$model"
 ```
 
-套件默认按场景串行运行四个分支。可以用重复的 `--scene` 缩小场景范围，`--arms` 缩小分支范围，后续再用同一协议和输出目录补齐。中断时用相同参数继续，控制器校验代码、训练协议、父 checkpoint 和伪观测指纹。正式运行每轮 3,000 次更新、四个新视角，固定随机种子 42 和伪图像权重 0.2。使用 `--keep-checkpoints all` 可保留全部中间和最终训练状态，`gated` 保留门控分支的最终 checkpoint。阶段指标、生成图像、置信度、训练日志和哈希都写入运行目录。
+权重和定制流水线由入口逐文件核验 SHA-256，约需 5.2 GB 存储。`--prepare-assets` 可通过 `--endpoint` 使用可访问的 Hugging Face 镜像。 [Difix3D+ 论文](https://openaccess.thecvf.com/content/CVPR2025/html/Wu_Difix3D_Improving_3D_Reconstructions_with_Single-Step_Diffusion_Models_CVPR_2025_paper.html) · [固定源码](https://github.com/nv-tlabs/Difix3D/tree/c76edc595586e16732c91ddee82f3a6d83a8a9cc) · [固定权重和许可](https://huggingface.co/nvidia/difix_ref/tree/f88399d769a3648f04c5b74f41661bfa25361607)
 
-为汇总命令加 `--videos-output output/part3_videos` 可导出逐场景和合并 MP4。需系统 FFmpeg 或 Python 的 `imageio-ffmpeg`。每帧对齐留出真值、初始稀疏模型、仅真实观测续训及门控分支的原始渲染。
+`--assets-root` 重放需要归档的 `data/part2_sparse/{scene}/`，包含 `manifest.json`、`reference.npz` 和图像，以及 `runs/part2_formal/{scene}/full_sparse_7000_v1/sparse/` 下的 `init/scene.npz` 和 `train/checkpoints/step_007000.pt`。加载器核验这些文件的原始哈希。新工作区重新生成的数据清单可能因来源路径而产生不同的字节哈希。使用新生成的数据时，按 README 的 Part 2 流程独立训练稀疏 M0，再通过 `--supplemental` 提供自己的数据、初始化和检查点收据。
+
+以下函数为已训练的模型生成收据，假定其初始化和训练输出分别位于同一目录的 `init/` 和 `train/`。
+
+```bash
+write_m0_receipt() {
+  python - "$1" "$2" "${3:-7000}" <<'PY'
+import sys
+from pathlib import Path
+from p4.common import sha256_file, write_json
+
+dataset, case_root = (Path(item).resolve() for item in sys.argv[1:3])
+step = int(sys.argv[3])
+initializer = case_root / "init/scene.npz"
+checkpoint = case_root / "train/checkpoints" / f"step_{step:06d}.pt"
+write_json(case_root / "m0.json", {
+    "dataset": str(dataset),
+    "initializer": str(initializer),
+    "initializer_sha256": sha256_file(initializer),
+    "checkpoint": str(checkpoint),
+    "checkpoint_sha256": sha256_file(checkpoint),
+})
+PY
+}
+```
+
+## 原闭环与加测场景
+
+先验收一个场景，再在新目录运行课内矩阵。正式实验每轮训练 3,000 步、使用四个新视角、种子 42 和伪图权重 0.2。`--scene` 可重复指定，`--arms` 可用于补跑分支。
+
+```bash
+python -m scripts.part3_closed_loop --assets-root "$assets" --model-dir "$model" \
+  --scene Re10k-1 --steps 60 --views 2 --output "$runs/part3_pilot" --keep-checkpoints none
+
+formal="$runs/part3_formal"
+python -m scripts.part3_closed_loop --assets-root "$assets" --model-dir "$model" \
+  --output "$formal" --keep-checkpoints gated
+python -m scripts.part3_closed_loop --assets-root "$assets" --model-dir "$model" \
+  --scene Re10k-1 --arms fixed_gated --output "$formal" --keep-checkpoints gated
+```
 
 | 分支 | 使用的额外观测 |
 | --- | --- |
 | `real_only` | 同样的真实训练帧序列与同样的更新预算 |
 | `raw_replay` | 当前模型在选定视角的原始渲染 |
 | `ungated` | Difix-ref 修复图，像素统一权重 |
-| `gated` | Difix-ref 修复图，由训练视图的几何和颜色一致性加权 |
-| `fixed_gated`（可选） | 等间隔选择训练相机中点，并使用相同的修复与一致性权重 |
+| `gated` | Difix-ref 修复图，由训练图的几何和颜色一致性加权 |
+| `fixed_gated` | 固定选择训练相机中点，沿用同样的修复与加权 |
 
-## 加测场景
-
-```bash
-python -m scripts.prepare_part3_bonsai --output data/prepared/Bonsai
-```
-
-Bonsai 取自 Mip-NeRF 360。脚本从固定版本的输入数据镜像获取 49 张必要图像和发布的相机文件。292 个文件名自然排序后，每第 8 帧留出测试，共 37 帧。从其余帧等距抽取 12 帧作为稀疏训练输入，长边 512 像素。Bonsai 单独用这些训练 RGB 做 VGGT 初始化与 7,000 步 3DGS 训练，发布的 COLMAP 相机仅用于评价。将自建模型的 `dataset`、`initializer`、`checkpoint` 和 `checkpoint_sha256` 写入一个 JSON，再用 `--supplemental` 传给闭环及汇总脚本。[Mip-NeRF 360 项目](https://jonbarron.info/mipnerf360/)
-
-## 评价边界
-
-主动规划在训练相机之间插值平移、朝向和内参，用低分辨率投影 alpha 找到缺少支持的视角。门控使用当前 3DGS 的期望深度，将目标像素重投影到相邻真实训练视图，检查参考视图遮挡和颜色一致性。无可靠重投影的像素保留较小权重。留出相机和图像只在评价中读取，按 Part 2 的 train-only Sim(3) 协议渲染并计算 PSNR、SSIM、LPIPS。测试视角的报告预览用 3DGS 原始渲染。
-
-Difix-ref 预训练资料包含 DL3DV-10K。课程 DL3DV 场景是否与公开预训练样本完全独立尚未核实。项目内的参考图、训练和视角规划均遵守固定划分。
-
-## 补充实验
-
-渐进规划第一轮在相邻训练相机之间的 20% 和 80% 位置生成候选，第二轮进入 1/3、1/2 和 2/3 位置。每轮优先挑选低覆盖且能重投影到真实训练图的区域，每个相机区间最多选一个候选。生成分支分别用左右真实图调用 Difix-ref，再依据深度、颜色和两次生成的一致性给编辑区域加权。原始回放分支使用相同的候选策略、视角数和优化预算，第二轮从各分支自己的状态重新规划。方法参考了 Difix3D+ 的渐进采样和 BRPO 的跨参考一致性思路，使用本项目的 3DGS 与 Difix-ref 权重。 [Difix3D+ 补充材料](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Wu_DIFIX3D_Improving_3D_CVPR_2025_supplemental.pdf) · [BRPO](https://arxiv.org/html/2602.21535v1)
+Bonsai 使用来自 Mip-NeRF 360 的 12 张训练图和 37 张留出图。脚本对 292 张源图自然排序，每第 8 帧留出测试，从其余帧等距选取训练图，再读取所需的 49 张图和发布相机。下游长边限制为 512 像素，发布相机用于评价。 [Mip-NeRF 360 项目](https://jonbarron.info/mipnerf360/) · [固定 Bonsai 输入](../results/part3/inputs/Bonsai/source_receipt.json)
 
 ```bash
-python -m scripts.part3_progressive --assets-root "$assets" --model-dir "$model" \
-  --scene Dl3dv-2 --scene Re10k-1 --arms progressive_raw progressive_gated \
-  --views 8 --steps 3000 --output runs/part3_progressive_3000 --keep-checkpoints gated
+bonsai_data="$PWD/data/prepared/Bonsai"
+bonsai="$runs/part3_bonsai"
+python -m scripts.prepare_part3_bonsai --output "$bonsai_data"
+python -m p4.initialize --method vggt --dataset "$bonsai_data" --repo "$vggt_repo" \
+  --weights "$vggt_weights" --output "$bonsai/init"
+python -m p4.train train --dataset "$bonsai_data" --scene "$bonsai/init/scene.npz" \
+  --config results/part3_mse30/train_config.json --output "$bonsai/train"
+write_m0_receipt "$bonsai_data" "$bonsai"
+python -m scripts.part3_closed_loop --supplemental "$bonsai/m0.json" --model-dir "$model" \
+  --output "$formal" --keep-checkpoints gated
+python -m scripts.summarize_part3 --run-root "$formal" --assets-root "$assets" \
+  --supplemental "$bonsai/m0.json" --output "$runs/part3_summary"
 ```
 
-将场景改为 `Re10k-1`，仅运行 `progressive_gated`，并加 `--synthetic-weight 1.0`，可复现回灌权重对照。使用独立的输出目录。 [补充实验指标](../results/part3_progressive/README.md)
+只汇总课内场景时，去掉汇总命令中的 `--supplemental`。加 `--videos-output "$runs/part3_videos"` 可导出逐场景和合并 MP4，需要 FFmpeg 或 `imageio-ffmpeg`。中断后用相同参数续跑，控制器核验训练协议、父检查点和伪观测。`--keep-checkpoints all` 保留两轮检查点，`gated` 保留门控分支的最终检查点。
 
-Re10k 的另一项实验用真实稀疏训练图的 SIFT 特征轨迹优化原 VGGT 相机和共享焦距比例。保留首相机、尺度锚点和 VGGT 初始点云，用独立的一组训练图特征轨迹检查重投影误差。按相同的 7,000 步 3DGS 配置重建后，分别进行两轮仅真实图像续训和两轮渐进生成回灌。测试相机及图像沿用课程固定划分和训练相机 Sim(3) 对齐协议。 [VGGT 的 COLMAP 与束调整示例](https://github.com/facebookresearch/vggt/blob/main/demo_colmap.py)
+## 历史渐进闭环基线
 
-```bash
-dataset="$assets/data/part2_sparse/Re10k-1"
-sparse="$assets/runs/part2_formal/Re10k-1/full_sparse_7000_v1/sparse"
-root=runs/part3_re10k_calibrated
-python -m scripts.refine_sparse_cameras --dataset "$dataset" \
-  --initializer "$sparse/init/scene.npz" --output "$root/initializer"
-python -m p4.train train --dataset "$dataset" --scene "$root/initializer/scene.npz" \
-  --config "$sparse/train/config.json" --output "$root/train"
-```
-
-沿用加测场景的方式制作 M0 JSON，使用校准后的 `scene.npz` 和新训练的 `step_007000.pt`。训练时可将 `save_steps` 改为仅保存第 7,000 步，节省磁盘空间。
-
-```bash
-python -m scripts.part3_progressive --supplemental "$root/m0.json" --model-dir "$model" \
-  --arms real_only progressive_gated --views 8 --steps 3000 \
-  --output "$root/closed_loop" --keep-checkpoints gated
-```
-
-真实颜色重投影实验用两张相邻训练图及其深度向目标相机进行正向投影。先通过 z-buffer 处理遮挡，再用两侧的颜色和深度一致性筛选观测。`warp_only` 只回灌通过筛选的投影像素。`warp_gated` 保留这些像素，另用双参考 Difix 给周围无投影支持且两次修复一致的空洞补充低权重观测。两个分支均从自己的第一轮 checkpoint 重新选点。 [FWD](https://arxiv.org/abs/2206.08355) · [MVPGS](https://arxiv.org/abs/2409.14316)
+渐进规划第一轮在相邻训练相机之间的 20% 和 80% 处生成候选，第二轮进入 1/3、1/2 和 2/3。每个区间最多选一个有重投影支持的低覆盖目标。DL3DV 用相邻训练图的深度正向投影真实 RGB，经 z-buffer 和双侧颜色深度一致性检查筛选。`warp_only` 使用这些投影像素，`warp_gated` 另外用两次一致的 Difix 修复补洞。Re10k 的 `progressive_gated` 直接用双参考修复和重投影门控。每轮使用八个目标视角和 3,000 步更新。 [历史基线](../results/part3_progressive/README.md) · [FWD](https://arxiv.org/abs/2206.08355) · [BRPO](https://arxiv.org/html/2602.21535v1)
 
 ```bash
 python -m scripts.part3_progressive --assets-root "$assets" --model-dir "$model" \
   --scene Dl3dv-2 --arms warp_only warp_gated --views 8 --steps 3000 \
-  --output runs/part3_warp_3000 --keep-checkpoints gated
+  --synthetic-weight 0.4 --output "$runs/part3_warp_3000_weight04" --keep-checkpoints gated
+python -m scripts.part3_progressive --assets-root "$assets" --model-dir "$model" \
+  --scene Re10k-1 --arms progressive_gated --views 8 --steps 3000 \
+  --synthetic-weight 1.0 --output "$runs/part3_progressive_re10k_weight1" --keep-checkpoints gated
 ```
-
-加 `--synthetic-weight 0.4` 并改用新输出目录复现 DL3DV 的高权重对照。0.2 和 0.4 两项均使用原稀疏 M0、39 个测试视角以及两轮各 3,000 步。在两项对照中，每轮选取八个目标相机，扩散分支每个相机调用两次 Difix。 [两轮数据与定性比较](../results/part3_progressive/README.md)
 
 ## 从跨视角一致的种子点重建 DL3DV
 
-使用原有 11 张训练图和 VGGT 估计的相机。PyCOLMAP 提取训练图的匹配并保存经两视图几何验证的数据库。用固定 VGGT 相机三角化这些匹配，再从训练图的 VGGT 深度中选取通过邻帧深度与颜色验证的点。新种子限制为 100,000 个，测试 RGB 和参考相机仅用于最后评价。
+用原有的 11 张训练图和 VGGT 相机三角化经验证的图像匹配，再从 VGGT 深度选取通过相邻视角深度与颜色检查的点。新种子限制为 100,000 个。下面的深度解码从原稀疏 VGGT 初始化同目录的 `scene.json` 和 `offload_cache/layer_{04,11,17,23}.npy` 读取模型特征。若要重新生成缓存，按 Part 2 的 VGGT `--neural-backend offload` 流程初始化。
 
 ```bash
 dataset="$assets/data/part2_sparse/Dl3dv-2"
-sparse="$assets/runs/part2_formal/Dl3dv-2/full_sparse_7000_v1/sparse"
-run=runs/part3_mse30/Dl3dv-2
+sparse=${DL3DV_VGGT_CASE:-$assets/runs/part2_formal/Dl3dv-2/full_sparse_7000_v1/sparse}
+run="$runs/part3_mse30/Dl3dv-2"
 python -m scripts.extract_vggt_depth_cache --dataset "$dataset" --initializer "$sparse/init/scene.npz" \
-  --repo "$assets/third_party/vggt" --weights "$assets/weights/vggt/model.pt" --output "$run/frozen_depth"
+  --repo "$vggt_repo" --weights "$vggt_weights" --output "$run/frozen_depth"
 python -m scripts.init_pycolmap_sparse --dataset "$dataset" --output "$run/pycolmap/init" --matches-only
 ```
 
-PyCOLMAP 需要 3.11.1。匹配模式保存 `database.db` 及其哈希。种子脚本读取数据库中的几何验证匹配和原 VGGT 相机。多线程匹配的几何验证可能有小幅变化。复跑同一组训练图的匹配模式得到 1,432 个内点，归档库为 1,418 个，重合 1,398 个。使用课程工作区保留的 `pycolmap/init/database.db` 和 `frozen_depth/depth_maps.npz`，已复跑并得到与[种子收据](../results/part3_mse30/seed_receipt.json)完全相同的种子和过滤后深度哈希。运行以下训练、生成和评价命令前应选用空输出目录。
+匹配需要 PyCOLMAP 3.11.1。多线程匹配的几何验证可能有小幅变化。精确重放已验证的种子时，直接将 `DL3DV_MATCHES_DB`、`DL3DV_DEPTH_MAPS` 指向归档的 `database.db`、`depth_maps.npz`，它们的哈希在[种子收据](../results/part3_mse30/seed_receipt.json)中。新训练和闭环请使用空输出目录。
 
 ```bash
 case_root="$run/vggt_matched_seeds"
 python -m scripts.seed_sparse_colmap_depth --dataset "$dataset" --camera-initializer "$sparse/init/scene.npz" \
-  --matches-database "$run/pycolmap/init/database.db" --depth-maps "$run/frozen_depth/depth_maps.npz" \
-  --output "$case_root/init"
+  --matches-database "${DL3DV_MATCHES_DB:-$run/pycolmap/init/database.db}" \
+  --depth-maps "${DL3DV_DEPTH_MAPS:-$run/frozen_depth/depth_maps.npz}" --output "$case_root/init"
 python -m p4.train train --dataset "$dataset" --scene "$case_root/init/scene.npz" \
   --config results/part3_mse30/train_config.json --output "$case_root/train"
-```
-
-为闭环写入 M0 收据，绑定新 `scene.npz` 和第 7,000 步 checkpoint。两场景使用同一收据函数。闭环各分支都在各自场景的同一 M0 上继续两轮，每轮各 3,000 步。
-
-```bash
-write_m0_receipt() {
-  python - "$1" "$2" <<'PY'
-import sys
-from pathlib import Path
-from p4.common import sha256_file, write_json
-
-dataset, case_root = (Path(item).resolve() for item in sys.argv[1:])
-initializer = case_root / "init/scene.npz"
-checkpoint = case_root / "train/checkpoints/step_007000.pt"
-write_json(case_root / "m0.json", {
-    "dataset": str(dataset),
-    "initializer": str(initializer),
-    "checkpoint": str(checkpoint),
-    "checkpoint_sha256": sha256_file(checkpoint),
-})
-PY
-}
-
 write_m0_receipt "$dataset" "$case_root"
 python -m scripts.part3_progressive --supplemental "$case_root/m0.json" --model-dir "$model" \
   --arms warp_gated real_only warp_only --views 8 --steps 3000 --synthetic-weight 0.4 \
   --keep-checkpoints gated --output "$case_root/closed_loop"
 python -m scripts.compare_sparse_quality --dataset "$dataset" \
-  --baseline runs/part3_warp_3000_weight04/Dl3dv-2/warp_gated/round2/metrics.json \
+  --baseline "${DL3DV_BASELINE_METRICS:-$runs/part3_warp_3000_weight04/Dl3dv-2/warp_gated/round2/metrics.json}" \
   --candidate "$case_root/closed_loop/Dl3dv-2/warp_gated/round2/metrics.json" \
   --output "$case_root/improvement.json"
 ```
 
-这项比较检查相同且顺序一致的留出帧。逐帧平均 PSNR 的差值对应逐帧 MSE 的几何均值变化。汇总像素 MSE 按每帧的像素数加权，两项分别计算并报告。
+使用归档基线时，令 `DL3DV_BASELINE_METRICS` 指向包含逐帧数据的原始 `metrics.json`。比较器核对留出帧和顺序，分别计算逐帧 MSE 几何均值和按像素加权的汇总 MSE。
 
 ## Re10k 的 DA3-Large 初始化
 
-从固定划分的 10 张训练图联合估计相机与深度。使用 DA3 的射线位姿分支和 504 像素处理分辨率，按置信度生成 100,000 个初始点，再沿用 7,000 步 3DGS 训练。训练图的相机参数由模型估计。参考相机在评价中按现有训练视图 Sim(3) 协议使用。 [固定 DA3 源码](https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4) · [固定 DA3-Large-1.1 权重](https://huggingface.co/depth-anything/DA3-LARGE-1.1/tree/0e109ae307c5982f319a67cf6f9f99ccdc0ec97c)
+从固定划分的 10 张训练图联合估计相机和深度。固定 DA3 的射线位姿、504 像素处理分辨率和 100,000 个初始点，再训练 7,000 步。准备官方源码和 DA3 环境，并将发布的 `config.json` 和 `model.safetensors` 放在同一个权重目录。 [固定 DA3 源码](https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4) · [固定 DA3-Large-1.1 权重](https://huggingface.co/depth-anything/DA3-LARGE-1.1/tree/0e109ae307c5982f319a67cf6f9f99ccdc0ec97c)
 
 ```bash
 dataset="$assets/data/part2_sparse/Re10k-1"
-case_root=runs/part3_mse30/Re10k-1/da3_large
+da3_repo=${DA3_REPO:-$PWD/third_party/Depth-Anything-3}
+da3_large_weights=${DA3_LARGE_WEIGHTS:-$HOME/weights/DA3-LARGE-1.1}
+case_root="$runs/part3_mse30/Re10k-1/da3_large"
 python -m scripts.init_da3_sparse --dataset "$dataset" --repo "$da3_repo" \
   --model-dir "$da3_large_weights" --model-release da3-large-1.1 --output "$case_root/init"
 python -m p4.train train --dataset "$dataset" --scene "$case_root/init/scene.npz" \
@@ -171,9 +155,13 @@ python -m scripts.part3_progressive --supplemental "$case_root/m0.json" --model-
   --arms warp_gated real_only --views 8 --steps 3000 --synthetic-weight 0.4 \
   --keep-checkpoints gated --output "$case_root/closed_loop"
 python -m scripts.compare_sparse_quality --dataset "$dataset" \
-  --baseline runs/part3_progressive_re10k_weight1/Re10k-1/progressive_gated/round2/metrics.json \
+  --baseline "${RE10K_BASELINE_METRICS:-$runs/part3_progressive_re10k_weight1/Re10k-1/progressive_gated/round2/metrics.json}" \
   --candidate "$case_root/closed_loop/Re10k-1/warp_gated/round2/metrics.json" \
   --output "$case_root/improvement.json"
 ```
 
-[起点和两轮实验记录](../results/part3_mse30/README.md)
+[两场景优化结果](../results/part3_mse30/README.md) · [累计 40k 的配对闭环](postpre_optimization.md#part-3-同伪图的融合对照)
+
+## 评价协议
+
+所有分支使用相同的留出帧、原始 3DGS 渲染和 PSNR、SSIM、LPIPS 实现。以训练相机拟合的全局 Sim(3) 映射参考位姿。目标规划、修复参考和训练均来自稀疏训练输入。Difix-ref 的预训练包含 DL3DV-10K，课程 DL3DV 场景与公开预训练样本是否完全独立尚未核实。

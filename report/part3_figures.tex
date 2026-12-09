@@ -14,14 +14,14 @@
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.93\textwidth]{pseudo_views.png}
+  \includegraphics[width=0.83\textwidth]{pseudo_views.png}
   \caption{Two Re10k-1 virtual views before and after reference-guided diffusion, selected for highest verified support in round one and lowest verified support in round two. Each reference is a real sparse training view. The confidence map shows the pixel weights used by gated fusion.}
   \label{fig:pseudo_views}
 \end{figure*}
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.93\textwidth]{../results/part3_mse30/heldout_comparison.png}
-  \caption{Raw renders at matched held-out viewpoints. Rows show the median and lowest PSNR gains on DL3DV and the median gain on Re10k, with gains measured from the prior Part~3 result. The real-only column uses the new initialization and matches the extra training budget.}
+  \includegraphics[width=0.90\textwidth]{../results/part3_mse30/heldout_comparison.png}
+  \caption{Raw renders from the 13k texture-guided study at matched held-out viewpoints. Rows show the median and lowest PSNR gains on DL3DV and the median gain on Re10k relative to the earlier Part~3 result. The real-only column uses the same initialization and extra training budget.}
   \label{fig:loop_qual}
 \end{figure*}

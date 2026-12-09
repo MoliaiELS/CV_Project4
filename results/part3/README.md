@@ -11,4 +11,4 @@ The additional Bonsai benchmark uses 12 sparse training images and 37 held-out i
 - [Virtual views before and after restoration](figures/pseudo_views.png) and [selected targets along the sparse paths](figures/active_trajectory.png)
 - [Release verification](verification.json) records checkpoint lineage, paired real-image sampling checks, 38 evaluated stages, and 1,294 scored held-out renders.
 
-Waymo's gated second-round restoration and Bonsai's first gated round initially ran out of memory when concurrent jobs occupied the shared A6000. Both completed after memory became available, with the original precision, view budget, seeds, and update budget. Stage timing in the comparison covers the successful attempts.
+Stage timings cover the successful attempts at the reported precision, view budget, and update budget.

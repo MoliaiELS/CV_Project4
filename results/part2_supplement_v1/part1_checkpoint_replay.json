@@ -22,7 +22,7 @@
         "ssim": 2.220446049250313e-16,
         "lpips": 1.7029898602416438e-09
       },
-      "metrics_path": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/part1_replay/Re10k-1/metrics.json",
+      "metrics_path": "runs/part2_supplement_v1/part1_replay/Re10k-1/metrics.json",
       "same_original_package_and_manifest": true
     },
     {
@@ -44,7 +44,7 @@
         "ssim": -6.661338147750939e-16,
         "lpips": -3.5762786843029915e-08
       },
-      "metrics_path": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/part1_replay/Waymo-405841/metrics.json",
+      "metrics_path": "runs/part2_supplement_v1/part1_replay/Waymo-405841/metrics.json",
       "same_original_package_and_manifest": true
     },
     {
@@ -66,7 +66,7 @@
         "ssim": -3.1086244689504383e-15,
         "lpips": -1.9104052784157943e-09
       },
-      "metrics_path": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/part1_replay/Dl3dv-2/metrics.json",
+      "metrics_path": "runs/part2_supplement_v1/part1_replay/Dl3dv-2/metrics.json",
       "same_original_package_and_manifest": true
     }
   ]

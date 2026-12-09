@@ -8,7 +8,7 @@
     "coverage_alpha_0_5": 0.757171630859375,
     "coverage_alpha_0_9": 0.71197509765625,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Re10k-1/full/images/00000.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Re10k-1/full/images/00000.png.png"
   },
   {
     "scene": "Re10k-1",
@@ -179,7 +179,7 @@
     "coverage_alpha_0_5": 0.98199462890625,
     "coverage_alpha_0_9": 0.915008544921875,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Re10k-1/full/images/00136.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Re10k-1/full/images/00136.png.png"
   },
   {
     "scene": "Re10k-1",
@@ -350,7 +350,7 @@
     "coverage_alpha_0_5": 0.96820068359375,
     "coverage_alpha_0_9": 0.89093017578125,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Re10k-1/full/images/00272.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Re10k-1/full/images/00272.png.png"
   },
   {
     "scene": "Re10k-1",
@@ -361,7 +361,7 @@
     "coverage_alpha_0_5": 0.7343292236328125,
     "coverage_alpha_0_9": 0.694854736328125,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Re10k-1/sparse/images/00000.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Re10k-1/sparse/images/00000.png.png"
   },
   {
     "scene": "Re10k-1",
@@ -532,7 +532,7 @@
     "coverage_alpha_0_5": 0.992340087890625,
     "coverage_alpha_0_9": 0.8656158447265625,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Re10k-1/sparse/images/00136.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Re10k-1/sparse/images/00136.png.png"
   },
   {
     "scene": "Re10k-1",
@@ -703,7 +703,7 @@
     "coverage_alpha_0_5": 0.9401702880859375,
     "coverage_alpha_0_9": 0.827667236328125,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Re10k-1/sparse/images/00272.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Re10k-1/sparse/images/00272.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -714,7 +714,7 @@
     "coverage_alpha_0_5": 0.9756559244791667,
     "coverage_alpha_0_9": 0.9608658854166666,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000000.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000000.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -835,7 +835,7 @@
     "coverage_alpha_0_5": 0.99607421875,
     "coverage_alpha_0_9": 0.944375,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000096.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000096.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -926,7 +926,7 @@
     "coverage_alpha_0_5": 0.9980582682291667,
     "coverage_alpha_0_9": 0.9721875,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000168.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000168.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -947,7 +947,7 @@
     "coverage_alpha_0_5": 0.9945393880208333,
     "coverage_alpha_0_9": 0.95283203125,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000184.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000184.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -958,7 +958,7 @@
     "coverage_alpha_0_5": 0.9914729817708333,
     "coverage_alpha_0_9": 0.934873046875,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000192.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/full/images/000192.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -969,7 +969,7 @@
     "coverage_alpha_0_5": 0.9702669270833333,
     "coverage_alpha_0_9": 0.9323502604166667,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000000.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000000.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -1090,7 +1090,7 @@
     "coverage_alpha_0_5": 0.9931901041666666,
     "coverage_alpha_0_9": 0.94427734375,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000096.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000096.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -1181,7 +1181,7 @@
     "coverage_alpha_0_5": 0.9985205078125,
     "coverage_alpha_0_9": 0.9699039713541666,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000168.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000168.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -1202,7 +1202,7 @@
     "coverage_alpha_0_5": 0.9951383463541666,
     "coverage_alpha_0_9": 0.952685546875,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000184.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000184.png.png"
   },
   {
     "scene": "Waymo-405841",
@@ -1213,7 +1213,7 @@
     "coverage_alpha_0_5": 0.9979931640625,
     "coverage_alpha_0_9": 0.9395589192708333,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000192.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Waymo-405841/sparse/images/000192.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1224,7 +1224,7 @@
     "coverage_alpha_0_5": 0.9842071533203125,
     "coverage_alpha_0_9": 0.946258544921875,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00001.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00001.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1415,7 +1415,7 @@
     "coverage_alpha_0_5": 0.9968414306640625,
     "coverage_alpha_0_9": 0.9551544189453125,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00153.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00153.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1466,7 +1466,7 @@
     "coverage_alpha_0_5": 0.9896087646484375,
     "coverage_alpha_0_9": 0.9547271728515625,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00193.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00193.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1477,7 +1477,7 @@
     "coverage_alpha_0_5": 0.991729736328125,
     "coverage_alpha_0_9": 0.96063232421875,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00201.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00201.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1608,7 +1608,7 @@
     "coverage_alpha_0_5": 0.9913330078125,
     "coverage_alpha_0_9": 0.94940185546875,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00305.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/full/images/frame_00305.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1619,7 +1619,7 @@
     "coverage_alpha_0_5": 0.992950439453125,
     "coverage_alpha_0_9": 0.9481964111328125,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00001.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00001.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1810,7 +1810,7 @@
     "coverage_alpha_0_5": 0.98699951171875,
     "coverage_alpha_0_9": 0.860260009765625,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00153.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00153.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1861,7 +1861,7 @@
     "coverage_alpha_0_5": 0.94830322265625,
     "coverage_alpha_0_9": 0.8869171142578125,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00193.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00193.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -1872,7 +1872,7 @@
     "coverage_alpha_0_5": 0.9348602294921875,
     "coverage_alpha_0_9": 0.8729248046875,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00201.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00201.png.png"
   },
   {
     "scene": "Dl3dv-2",
@@ -2003,6 +2003,6 @@
     "coverage_alpha_0_5": 0.9841766357421875,
     "coverage_alpha_0_9": 0.9302825927734375,
     "replay_max_pixel_difference": 0,
-    "alpha_preview": "/data/disk2/home/zguo400/CV_Project4/runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00305.png.png"
+    "alpha_preview": "runs/part2_supplement_v1/coverage/Dl3dv-2/sparse/images/frame_00305.png.png"
   }
 ]

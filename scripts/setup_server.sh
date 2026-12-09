@@ -24,6 +24,7 @@ clone_pinned() {
 clone_pinned https://github.com/facebookresearch/vggt.git third_party/vggt a288dd0f14786c93483e45524328726ab7b1b4ce
 clone_pinned https://github.com/facebookresearch/vggt-omega.git third_party/vggt-omega 48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6
 # COLMAP is installed separately because building options vary by server.
-python -m p4.doctor --output results/server_doctor.json
-python -m pip freeze > results/server_environment.txt
+mkdir -p output/environment
+python -m p4.doctor --output output/environment/doctor.json
+python -m pip freeze > output/environment/packages.txt
 echo 'Next: install COLMAP, download weights, run python scripts/gpu_smoke.py, then prepare course data.'

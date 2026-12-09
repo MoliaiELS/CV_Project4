@@ -220,7 +220,7 @@ def _run_scene(args, name, dataset, scene, checkpoint, expected_sha256=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--assets-root", type=Path, help="Read-only Part 2 HPC artifact root")
+    parser.add_argument("--assets-root", type=Path, help="Root of the archived Part 2 assets")
     parser.add_argument("--scene", choices=COURSE_SCENES, action="append")
     parser.add_argument("--supplemental", type=Path, help="JSON describing an independently trained M0")
     parser.add_argument("--output", type=Path, required=True)
